@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { CoffeeButton } from './components/CoffeeButton'
 import { HolidayList } from './components/HolidayList'
 import { ResultsList } from './components/ResultsList'
 import { SettingsForm, type Settings } from './components/SettingsForm'
@@ -74,6 +75,9 @@ function App() {
 
       <footer className="mt-8 px-1 text-center text-xs text-slate-400">
         Festivos calculados según la Ley 51 de 1983 (Ley Emiliani) y el calendario de Semana Santa.
+        <div>
+          <CoffeeButton />
+        </div>
       </footer>
     </div>
   )
