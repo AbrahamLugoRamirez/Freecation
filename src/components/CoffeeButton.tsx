@@ -16,7 +16,7 @@ export function CoffeeButton() {
     <button
       type="button"
       onClick={copy}
-      className="mt-3 inline-flex items-center gap-2 rounded-full border border-amber-300 bg-amber-50 px-4 py-2 text-sm font-medium text-amber-800 hover:bg-amber-100"
+      className="mt-3 inline-flex items-center gap-2 rounded-full border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950 px-4 py-2 text-sm font-medium text-amber-800 dark:text-amber-200 hover:bg-amber-100 dark:hover:bg-amber-900"
     >
       ☕ {copied ? '¡Llave copiada! Pégala en tu app del banco' : `Invítame un café · Bre-B ${BRE_B_KEY}`}
     </button>

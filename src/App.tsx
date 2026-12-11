@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { CoffeeButton } from './components/CoffeeButton'
 import { HolidayList } from './components/HolidayList'
 import { ResultsList } from './components/ResultsList'
+import { ThemeToggle } from './components/ThemeToggle'
 import { SettingsForm, type Settings } from './components/SettingsForm'
 import { YearCalendar } from './components/YearCalendar'
 import { today } from './lib/dates'
@@ -45,10 +46,13 @@ function App() {
   return (
     <div className="mx-auto max-w-7xl px-3 py-6 sm:px-6 sm:py-8">
       <header className="mb-6 px-1 sm:mb-8">
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-          🌴 Freecation <span className="text-emerald-600">Colombia</span>
+        <div className="mb-3 flex justify-end">
+          <ThemeToggle />
+        </div>
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-neutral-100 sm:text-4xl">
+          🌴 Freecation <span className="text-emerald-600 dark:text-emerald-400">Colombia</span>
         </h1>
-        <p className="mt-2 text-sm text-slate-600 sm:text-base">
+        <p className="mt-2 text-sm text-slate-600 dark:text-neutral-300 sm:text-base">
           Dinos cuántos días de vacaciones tienes y te mostramos cuándo tomarlos para aprovechar al máximo los
           puentes festivos.
         </p>
@@ -73,7 +77,7 @@ function App() {
         </div>
       </div>
 
-      <footer className="mt-8 px-1 text-center text-xs text-slate-400">
+      <footer className="mt-8 px-1 text-center text-xs text-slate-400 dark:text-neutral-400">
         Festivos calculados según la Ley 51 de 1983 (Ley Emiliani) y el calendario de Semana Santa.
         <div>
           <CoffeeButton />
