@@ -38,7 +38,7 @@ function Month({ year, month, classifier, selected }: Props & { month: number })
   for (let i = 0; i < daysInMonth; i++) cells.push(addDays(first, i))
 
   return (
-    <div role="group" aria-label={MONTH_NAMES[month]}>
+    <div role="group" aria-label={MONTH_NAMES[month]} className="break-inside-avoid">
       <h3 className="mb-1.5 text-sm font-semibold text-slate-700 dark:text-neutral-200">{MONTH_NAMES[month]}</h3>
       <div className="grid grid-cols-7 gap-0.5 text-center text-[11px] sm:gap-1 sm:text-xs">
         {COLUMN_ORDER.map((d, i) => (

@@ -20,3 +20,14 @@ input[type='number']::-webkit-outer-spin-button {
 input[type='number'] {
   -moz-appearance: textfield;
 }
+
+/* Impresión / PDF: conservar los colores del calendario y ocultar los controles (los resultados llevan aria-expanded) */
+@media print {
+  * {
+    print-color-adjust: exact;
+  }
+  button:not([aria-expanded]),
+  a {
+    display: none !important;
+  }
+}

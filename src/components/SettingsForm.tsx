@@ -31,7 +31,7 @@ export function SettingsForm({ settings, years, onChange }: Props) {
     'flex h-12 w-12 shrink-0 items-center justify-center text-2xl font-semibold text-slate-600 dark:text-neutral-300 transition hover:bg-slate-100 dark:hover:bg-neutral-800 active:bg-slate-200 dark:active:bg-neutral-700 disabled:opacity-30'
 
   return (
-    <section className="rounded-2xl bg-white dark:bg-neutral-900 p-4 shadow-sm ring-1 ring-slate-200 dark:ring-neutral-700 sm:p-6">
+    <section className="print:hidden rounded-2xl bg-white dark:bg-neutral-900 p-4 shadow-sm ring-1 ring-slate-200 dark:ring-neutral-700 sm:p-6">
       <h2 className="mb-4 text-lg font-semibold">Tus datos</h2>
 
       <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
