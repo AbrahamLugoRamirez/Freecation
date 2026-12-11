@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { CoffeeButton } from './components/CoffeeButton'
 import { HolidayList } from './components/HolidayList'
 import { ResultsList } from './components/ResultsList'
@@ -6,18 +6,30 @@ import { SettingsForm, type Settings } from './components/SettingsForm'
 import { YearCalendar } from './components/YearCalendar'
 import { today } from './lib/dates'
 import { createClassifier, findBestWindows } from './lib/optimizer'
+import { parseSettings, toSearch } from './lib/settingsUrl'
 
 const TODAY = today()
 const CURRENT_YEAR = TODAY.getUTCFullYear()
 const YEARS = [CURRENT_YEAR, CURRENT_YEAR + 1, CURRENT_YEAR + 2]
+const SETTINGS_KEY = 'settings'
+const DEFAULTS: Settings = {
+  // A partir de octubre suele interesar más planear el año siguiente
+  year: TODAY.getUTCMonth() >= 9 ? CURRENT_YEAR + 1 : CURRENT_YEAR,
+  vacationDays: 5,
+  workDays: [1, 2, 3, 4, 5],
+}
 
 function App() {
-  const [settings, setSettings] = useState<Settings>({
-    // A partir de octubre suele interesar más planear el año siguiente
-    year: TODAY.getUTCMonth() >= 9 ? CURRENT_YEAR + 1 : CURRENT_YEAR,
-    vacationDays: 5,
-    workDays: [1, 2, 3, 4, 5],
-  })
+  // Prioridad: link compartido > última configuración guardada > valores por defecto
+  const [settings, setSettings] = useState<Settings>(() =>
+    parseSettings(location.search || localStorage.getItem(SETTINGS_KEY) || '', DEFAULTS, YEARS),
+  )
+
+  useEffect(() => {
+    const search = toSearch(settings)
+    history.replaceState(null, '', `?${search}`)
+    localStorage.setItem(SETTINGS_KEY, search)
+  }, [settings])
   const [selectedIndex, setSelectedIndex] = useState(0)
 
   const results = useMemo(
