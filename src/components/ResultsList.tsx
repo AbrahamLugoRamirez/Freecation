@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { formatLong, formatShort } from '../lib/dates'
+import { planSummary } from '../lib/summary'
 import type { DayClassifier, VacationWindow } from '../lib/optimizer'
 import { DayStrip } from './DayStrip'
 
@@ -14,6 +15,7 @@ const INITIAL_VISIBLE = 5
 
 export function ResultsList({ results, classifier, selectedIndex, onSelect }: Props) {
   const [showAll, setShowAll] = useState(false)
+  const [copied, setCopied] = useState(false)
 
   if (results.length === 0) {
     return (
@@ -90,6 +92,19 @@ export function ResultsList({ results, classifier, selectedIndex, onSelect }: Pr
           )
         })}
       </ol>
+
+      <button
+        type="button"
+        onClick={async () => {
+          // shortcut: sin fallback si el portapapeles no está disponible (requiere https/localhost)
+          await navigator.clipboard.writeText(`${planSummary(results[selectedIndex])}\n${location.href}`)
+          setCopied(true)
+          setTimeout(() => setCopied(false), 2000)
+        }}
+        className="mt-3 w-full rounded-xl border border-slate-200 py-3 text-sm font-medium text-slate-700 transition hover:bg-slate-50 active:bg-slate-100"
+      >
+        {copied ? '¡Resumen copiado!' : '📋 Copiar resumen de la opción seleccionada'}
+      </button>
 
       {results.length > INITIAL_VISIBLE && (
         <button
