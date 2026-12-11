@@ -21,3 +21,10 @@ npm run dev
   (Ley Emiliani), incluyendo los que dependen de la Semana Santa (algoritmo de Pascua).
 - **Optimizador** (`src/lib/optimizer.ts`): para cada día hábil posible como inicio, gasta los N días
   hábiles y extiende el bloque con los días libres que lo rodean. Ordena por total de días libres.
+
+## Analítica (opcional)
+
+La app puede medir visitas con [GoatCounter](https://www.goatcounter.com), que no usa cookies.
+Está apagada por defecto. Para activarla, crea tu sitio en GoatCounter y define la variable
+`VITE_GOATCOUNTER_URL` (por ejemplo `https://tu-codigo.goatcounter.com/count`): en local en un `.env`,
+y en GitHub Pages como variable del repositorio `GOATCOUNTER_URL` (Settings → Secrets and variables → Actions → Variables).
