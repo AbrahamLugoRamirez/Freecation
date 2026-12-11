@@ -1,5 +1,6 @@
 import { addDays, makeDate, MONTH_NAMES, WEEKDAY_SHORT } from '../lib/dates'
 import type { DayClassifier, VacationWindow } from '../lib/optimizer'
+import { dayLabel } from '../lib/dayLabel'
 import { dayStyle, LEGEND } from './dayStyle'
 
 interface Props {
@@ -37,11 +38,11 @@ function Month({ year, month, classifier, selected }: Props & { month: number })
   for (let i = 0; i < daysInMonth; i++) cells.push(addDays(first, i))
 
   return (
-    <div>
+    <div role="group" aria-label={MONTH_NAMES[month]}>
       <h3 className="mb-1.5 text-sm font-semibold text-slate-700 dark:text-neutral-200">{MONTH_NAMES[month]}</h3>
       <div className="grid grid-cols-7 gap-0.5 text-center text-[11px] sm:gap-1 sm:text-xs">
         {COLUMN_ORDER.map((d, i) => (
-          <div key={i} className="font-medium text-slate-400 dark:text-neutral-400">
+          <div key={i} className="font-medium text-slate-500 dark:text-neutral-400" aria-hidden="true">
             {WEEKDAY_SHORT[d]}
           </div>
         ))}
@@ -49,6 +50,8 @@ function Month({ year, month, classifier, selected }: Props & { month: number })
           date ? (
             <div
               key={i}
+              role="img"
+              aria-label={dayLabel(date, classifier, selected)}
               title={classifier.holidayName(date)}
               className={`flex aspect-square items-center justify-center rounded sm:rounded-md ${dayStyle(date, classifier, selected)}`}
             >
