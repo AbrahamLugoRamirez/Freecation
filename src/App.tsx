@@ -5,9 +5,11 @@ import { ResultsList } from './components/ResultsList'
 import { ThemeToggle } from './components/ThemeToggle'
 import { SettingsForm, type Settings } from './components/SettingsForm'
 import { YearCalendar } from './components/YearCalendar'
+import { YearPlanCard } from './components/YearPlanCard'
 import { today } from './lib/dates'
 import { isBelowLegalMinimum, MIN_CONTINUOUS_DAYS } from './lib/vacationRules'
 import { createClassifier, findBestWindows } from './lib/optimizer'
+import { planYear } from './lib/yearPlan'
 
 const TODAY = today()
 const CURRENT_YEAR = TODAY.getUTCFullYear()
@@ -30,6 +32,18 @@ function App() {
         workDays: settings.workDays,
         minDate: TODAY,
         limit: 10,
+      }),
+    [settings],
+  )
+
+  const plan = useMemo(
+    () =>
+      planYear({
+        year: settings.year,
+        vacationDays: settings.vacationDays,
+        workDays: settings.workDays,
+        minDate: TODAY,
+        minBlock: MIN_CONTINUOUS_DAYS,
       }),
     [settings],
   )
@@ -75,6 +89,7 @@ function App() {
             selectedIndex={selectedIndex}
             onSelect={setSelectedIndex}
           />
+          <YearPlanCard plan={plan} />
         </div>
         <aside className="order-last lg:order-none">
           <HolidayList year={settings.year} />
