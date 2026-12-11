@@ -46,7 +46,14 @@ function App() {
   return (
     <div className="mx-auto max-w-7xl px-3 py-6 sm:px-6 sm:py-8">
       <header className="mb-6 px-1 sm:mb-8">
-        <div className="mb-3 flex justify-end">
+        <div className="mb-3 flex items-center justify-end gap-2 print:hidden">
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-800 dark:bg-neutral-800 dark:text-neutral-400 dark:hover:text-neutral-200"
+          >
+            🖨️ <span className="hidden sm:inline">Imprimir / PDF</span>
+          </button>
           <ThemeToggle />
         </div>
         <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-neutral-100 sm:text-4xl">
@@ -55,6 +62,9 @@ function App() {
         <p className="mt-2 text-sm text-slate-600 dark:text-neutral-300 sm:text-base">
           Dinos cuántos días de vacaciones tienes y te mostramos cuándo tomarlos para aprovechar al máximo los
           puentes festivos.
+        </p>
+        <p className="mt-2 hidden font-semibold print:block">
+          Plan {settings.year}: {settings.vacationDays} días hábiles de vacaciones
         </p>
       </header>
 

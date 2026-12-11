@@ -21,7 +21,15 @@ export function ThemeToggle() {
     // En modo sistema, reaccionar si el usuario cambia el tema del sistema con la app abierta
     const media = query()
     media.addEventListener('change', apply)
-    return () => media.removeEventListener('change', apply)
+    // Se imprime siempre en claro, aunque la pantalla esté en oscuro
+    const light = () => document.documentElement.classList.remove('dark')
+    addEventListener('beforeprint', light)
+    addEventListener('afterprint', apply)
+    return () => {
+      media.removeEventListener('change', apply)
+      removeEventListener('beforeprint', light)
+      removeEventListener('afterprint', apply)
+    }
   }, [pref])
 
   return (
