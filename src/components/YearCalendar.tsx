@@ -13,7 +13,7 @@ const COLUMN_ORDER = [1, 2, 3, 4, 5, 6, 0]
 
 export function YearCalendar({ year, classifier, selected }: Props) {
   return (
-    <section className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 sm:p-6">
+    <section className="rounded-2xl bg-white dark:bg-neutral-900 p-4 shadow-sm ring-1 ring-slate-200 dark:ring-neutral-700 sm:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-lg font-semibold">Calendario {year}</h2>
         <Legend />
@@ -38,10 +38,10 @@ function Month({ year, month, classifier, selected }: Props & { month: number })
 
   return (
     <div>
-      <h3 className="mb-1.5 text-sm font-semibold text-slate-700">{MONTH_NAMES[month]}</h3>
+      <h3 className="mb-1.5 text-sm font-semibold text-slate-700 dark:text-neutral-200">{MONTH_NAMES[month]}</h3>
       <div className="grid grid-cols-7 gap-0.5 text-center text-[11px] sm:gap-1 sm:text-xs">
         {COLUMN_ORDER.map((d, i) => (
-          <div key={i} className="font-medium text-slate-400">
+          <div key={i} className="font-medium text-slate-400 dark:text-neutral-400">
             {WEEKDAY_SHORT[d]}
           </div>
         ))}
@@ -65,7 +65,7 @@ function Month({ year, month, classifier, selected }: Props & { month: number })
 
 function Legend() {
   return (
-    <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-600">
+    <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-600 dark:text-neutral-300">
       {LEGEND.map(([color, label]) => (
         <span key={label} className="flex items-center gap-1.5">
           <span className={`h-3 w-3 rounded ${color}`} />

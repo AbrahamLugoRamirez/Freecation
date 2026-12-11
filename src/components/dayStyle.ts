@@ -7,15 +7,15 @@ export function dayStyle(date: Date, classifier: DayClassifier, selected?: Vacat
   const inOff = selected && date >= selected.offStart && date <= selected.offEnd
 
   if (inOff && !free) return 'bg-emerald-600 font-semibold text-white'
-  if (inOff) return holiday ? 'bg-emerald-200 font-semibold text-rose-600' : 'bg-emerald-200 text-emerald-900'
-  if (holiday) return 'bg-rose-100 font-semibold text-rose-600'
-  if (free) return 'bg-slate-100 text-slate-400'
-  return 'text-slate-700'
+  if (inOff) return holiday ? 'bg-emerald-200 dark:bg-emerald-900 font-semibold text-rose-600 dark:text-rose-400' : 'bg-emerald-200 dark:bg-emerald-900 text-emerald-900 dark:text-emerald-100'
+  if (holiday) return 'bg-rose-100 dark:bg-rose-950 font-semibold text-rose-600 dark:text-rose-400'
+  if (free) return 'bg-slate-100 dark:bg-neutral-800 text-slate-400 dark:text-neutral-400'
+  return 'text-slate-700 dark:text-neutral-200'
 }
 
 export const LEGEND = [
   ['bg-emerald-600', 'Vacaciones'],
-  ['bg-emerald-200', 'Descanso gratis'],
-  ['bg-rose-100', 'Festivo'],
-  ['bg-slate-100', 'No laboral'],
+  ['bg-emerald-200 dark:bg-emerald-900', 'Descanso gratis'],
+  ['bg-rose-100 dark:bg-rose-950', 'Festivo'],
+  ['bg-slate-100 dark:bg-neutral-800', 'No laboral'],
 ]
