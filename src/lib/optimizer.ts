@@ -46,6 +46,55 @@ export function createClassifier(years: number[], workDays: number[]): DayClassi
   }
 }
 
+/** Gasta N días hábiles a partir de "start" y extiende el bloque con los días libres que lo rodean. */
+export function windowFrom(
+  start: Date,
+  vacationDays: number,
+  classifier: DayClassifier,
+  minDate: Date,
+): VacationWindow {
+  // Gastar N días hábiles a partir de "start"
+  let used = 0
+  let cursor = start
+  let vacationEnd = start
+  while (used < vacationDays) {
+    if (!classifier.isFree(cursor)) {
+      used++
+      vacationEnd = cursor
+    }
+    cursor = addDays(cursor, 1)
+  }
+
+  // Extender hacia atrás y hacia adelante con días libres
+  let offStart = start
+  while (addDays(offStart, -1) >= minDate && classifier.isFree(addDays(offStart, -1))) {
+    offStart = addDays(offStart, -1)
+  }
+  let offEnd = vacationEnd
+  while (classifier.isFree(addDays(offEnd, 1))) {
+    offEnd = addDays(offEnd, 1)
+  }
+
+  const totalDays = diffDays(offStart, offEnd) + 1
+  const holidays: VacationWindow['holidays'] = []
+  for (let d = offStart; d <= offEnd; d = addDays(d, 1)) {
+    const name = classifier.holidayName(d)
+    if (name) holidays.push({ date: d, name })
+  }
+
+  return {
+    offStart,
+    offEnd,
+    vacationStart: start,
+    vacationEnd,
+    totalDays,
+    vacationDays,
+    freeDays: totalDays - vacationDays,
+    holidays,
+    efficiency: totalDays / vacationDays,
+  }
+}
+
 /**
  * Busca los bloques continuos de vacaciones que más días de descanso generan.
  * Para cada día hábil posible como inicio, se gastan N días hábiles y se extiende
@@ -64,47 +113,7 @@ export function findBestWindows(input: OptimizerInput): VacationWindow[] {
 
   for (let start = firstStart; start <= yearEnd; start = addDays(start, 1)) {
     if (classifier.isFree(start)) continue
-
-    // Gastar N días hábiles a partir de "start"
-    let used = 0
-    let cursor = start
-    let vacationEnd = start
-    while (used < vacationDays) {
-      if (!classifier.isFree(cursor)) {
-        used++
-        vacationEnd = cursor
-      }
-      cursor = addDays(cursor, 1)
-    }
-
-    // Extender hacia atrás y hacia adelante con días libres
-    let offStart = start
-    while (addDays(offStart, -1) >= minDate && classifier.isFree(addDays(offStart, -1))) {
-      offStart = addDays(offStart, -1)
-    }
-    let offEnd = vacationEnd
-    while (classifier.isFree(addDays(offEnd, 1))) {
-      offEnd = addDays(offEnd, 1)
-    }
-
-    const totalDays = diffDays(offStart, offEnd) + 1
-    const holidays: VacationWindow['holidays'] = []
-    for (let d = offStart; d <= offEnd; d = addDays(d, 1)) {
-      const name = classifier.holidayName(d)
-      if (name) holidays.push({ date: d, name })
-    }
-
-    candidates.push({
-      offStart,
-      offEnd,
-      vacationStart: start,
-      vacationEnd,
-      totalDays,
-      vacationDays,
-      freeDays: totalDays - vacationDays,
-      holidays,
-      efficiency: totalDays / vacationDays,
-    })
+    candidates.push(windowFrom(start, vacationDays, classifier, minDate))
   }
 
   // Mejor primero: más días de descanso; a igualdad, más festivos y luego la fecha más próxima
