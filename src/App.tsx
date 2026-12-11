@@ -74,7 +74,8 @@ function App() {
       </div>
 
       <footer className="mt-8 px-1 text-center text-xs text-slate-400">
-        Festivos calculados según la Ley 51 de 1983 (Ley Emiliani) y el calendario de Semana Santa.
+        Festivos calculados según la Ley 51 de 1983 (Ley Emiliani) y el calendario de Semana Santa. Son datos informativos: confirma siempre las fechas con el
+        calendario oficial.
         <div>
           <CoffeeButton />
         </div>
