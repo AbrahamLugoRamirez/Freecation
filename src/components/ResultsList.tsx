@@ -3,6 +3,7 @@ import { formatLong, formatShort } from '../lib/dates'
 import { planSummary } from '../lib/summary'
 import type { DayClassifier, VacationWindow } from '../lib/optimizer'
 import { DayStrip } from './DayStrip'
+import { ExportButtons } from './ExportButtons'
 
 interface Props {
   results: VacationWindow[]
@@ -105,6 +106,7 @@ export function ResultsList({ results, classifier, selectedIndex, onSelect }: Pr
       >
         {copied ? '¡Resumen copiado!' : '📋 Copiar resumen de la opción seleccionada'}
       </button>
+      <ExportButtons window={results[selectedIndex]} />
 
       {results.length > INITIAL_VISIBLE && (
         <button
