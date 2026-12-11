@@ -1,5 +1,6 @@
 import { addDays, WEEKDAY_SHORT } from '../lib/dates'
 import type { DayClassifier, VacationWindow } from '../lib/optimizer'
+import { dayLabel } from '../lib/dayLabel'
 import { dayStyle } from './dayStyle'
 
 interface Props {
@@ -17,6 +18,8 @@ export function DayStrip({ window, classifier }: Props) {
       {days.map((date) => (
         <div
           key={date.toISOString()}
+          role="img"
+          aria-label={dayLabel(date, classifier, window)}
           title={classifier.holidayName(date)}
           className={`flex h-11 w-9 flex-col items-center justify-center rounded-lg text-sm leading-tight ${dayStyle(date, classifier, window)}`}
         >
