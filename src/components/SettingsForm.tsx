@@ -1,4 +1,5 @@
 import { WEEKDAY_NAMES } from '../lib/dates'
+import { MAX_VACATION_DAYS } from '../lib/settingsUrl'
 
 export interface Settings {
   year: number
@@ -14,7 +15,7 @@ interface Props {
 
 // Lunes primero, como se acostumbra en Colombia
 const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0]
-const MAX_DAYS = 30
+const MAX_DAYS = MAX_VACATION_DAYS
 
 export function SettingsForm({ settings, years, onChange }: Props) {
   const toggleDay = (day: number) => {
