@@ -6,6 +6,7 @@ import { ThemeToggle } from './components/ThemeToggle'
 import { SettingsForm, type Settings } from './components/SettingsForm'
 import { YearCalendar } from './components/YearCalendar'
 import { today } from './lib/dates'
+import { isBelowLegalMinimum, MIN_CONTINUOUS_DAYS } from './lib/vacationRules'
 import { createClassifier, findBestWindows } from './lib/optimizer'
 
 const TODAY = today()
@@ -62,6 +63,12 @@ function App() {
       <div className="grid gap-4 sm:gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <div className="space-y-4 sm:space-y-6">
           <SettingsForm settings={settings} years={YEARS} onChange={updateSettings} />
+          {isBelowLegalMinimum(settings.vacationDays) && (
+            <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-800 dark:bg-amber-950 dark:text-amber-200">
+              ℹ️ Cada año debes tomar al menos {MIN_CONTINUOUS_DAYS} días hábiles de vacaciones seguidos (art. 190 del
+              Código Sustantivo del Trabajo). Con menos días, este plan sirve si ya disfrutaste ese bloque aparte.
+            </p>
+          )}
           <ResultsList
             results={results}
             classifier={classifier}
